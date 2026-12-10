@@ -13,12 +13,13 @@ export const skills = [
   { name: "Java", level: 1, note: "Object-oriented programming basics." },
   { name: "SQL", level: 3, note: "Querying and managing data (internship practice)." },
   { name: "Oracle Database", level: 3, note: "Database design and data management." },
+  { name: "JavaScript", level: 3, note: "Hands-on interactive web development (MERN stack Maiyyam traineeship)." },
+  { name: "React.js", level: 3, note: "Building reusable UI components and SPAs (MERN stack Maiyyam traineeship)." },
+  { name: "Node.js", level: 3, note: "Server-side JavaScript and REST APIs (MERN stack Maiyyam traineeship)." },
+  { name: "MongoDB", level: 3, note: "NoSQL database modelling and queries (MERN stack Maiyyam traineeship)." },
+  { name: "AI & ML", level: 3, note: "Completed FutureSkills Prime AI & ML (Gold, 98%) with hands-on practice." },
 ];
 
 export const learning = [
-  { name: "JavaScript", note: "Making pages interactive — this portfolio is my practice ground." },
-  { name: "React.js", note: "Building reusable components — this version of my portfolio uses it." },
-  { name: "Node.js", note: "Running JavaScript on the server side." },
-  { name: "MongoDB", note: "Storing data in a NoSQL database." },
-  { name: "AI & ML", note: "Strengthening Python and machine-learning fundamentals." },
+  { name: "App Development", note: "Building practical business applications — currently developing an event booking & payment tracker." },
 ];

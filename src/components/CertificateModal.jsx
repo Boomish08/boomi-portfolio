@@ -1,15 +1,8 @@
 // ============================================================
 // FILE:     src/components/CertificateModal.jsx
-// PURPOSE:  The certificate pop-up. Uses the built-in HTML <dialog> element,
-//           which gives us the dark backdrop, the Esc key and keyboard-focus
-//           handling for free.
-//
-// PROPS:    cert    -> the certificate object to show (or null = closed)
-//           onClose -> a function the parent gives us; we call it when closing
-//
-// HOOKS:    useRef    -> handle to the <dialog> so we can call showModal()
-//           useEffect -> open/close the dialog whenever "cert" changes
-//           useState  -> remember if the image failed to load
+// PURPOSE:  The certificate pop-up. Uses an accessible fixed overlay
+//           (role="dialog" aria-modal="true") instead of native top-layer
+//           showModal() so the custom desktop cursor remains visible on top.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon.jsx";
@@ -33,52 +26,69 @@ function Preview({ cert }) {
   );
 }
 
-export default function CertificateModal({ cert, onClose }) {
-  const dialogRef = useRef(null);
+export default function CertificateModal({
+  cert,
+  currentIndex = -1,
+  totalCount = 0,
+  onPrev,
+  onNext,
+  onClose,
+}) {
+  const closeBtnRef = useRef(null);
 
   useEffect(() => {
-    const dialog = dialogRef.current;
-    if (cert && !dialog.open) {
-      dialog.showModal();                    // open
-      document.body.style.overflow = "hidden"; // stop page scrolling behind it
-    }
-    if (!cert && dialog.open) dialog.close(); // close
-  }, [cert]);
+    if (!cert) return undefined;
+    document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
 
-  // The dialog fires "close" for the X button, the Esc key and backdrop clicks
-  function handleClose() {
-    document.body.style.overflow = "";
-    onClose();
-  }
+    function onKeyDown(e) {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowLeft" && onPrev) onPrev();
+      if (e.key === "ArrowRight" && onNext) onNext();
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [cert, onPrev, onNext, onClose]);
+
+  if (!cert) return null;
 
   // Rows of details: [label, value]. Rows with no value are skipped.
-  const rows = cert
-    ? [
-        ["Program", cert.program],
-        ["Conducted by", cert.conductedBy],
-        ["Offered by", cert.offeredBy],
-        ["Achievement", cert.achievement],
-        ["Score", cert.score],
-        ["Date", cert.date],
-        ["Duration", cert.duration],
-        ["Valid until", cert.validUntil],
-      ].filter((row) => row[1])
-    : [];
+  const rows = [
+    ["Category", cert.category],
+    ["Program", cert.program],
+    ["Conducted by", cert.conductedBy],
+    ["Offered by", cert.offeredBy],
+    ["Achievement", cert.achievement],
+    ["Score", cert.score],
+    ["NSQF Level", cert.nsqfLevel],
+    ["Credential ID", cert.credentialId],
+    ["Date", cert.date],
+    ["Duration", cert.duration],
+    ["Valid until", cert.validUntil],
+  ].filter((row) => row[1]);
 
   return (
-    <dialog
-      className="cert-modal"
-      ref={dialogRef}
+    <div
+      className="cert-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
       aria-labelledby="certModalTitle"
-      onClose={handleClose}
-      // Click on the dark area (the dialog itself, not its content) closes it
-      onClick={(e) => { if (e.target === dialogRef.current) dialogRef.current.close(); }}
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <button type="button" className="modal-close" aria-label="Close certificate details" onClick={() => dialogRef.current.close()}>
-        <Icon name="close" />
-      </button>
+      <div className="cert-modal">
+        <button
+          ref={closeBtnRef}
+          type="button"
+          className="modal-close"
+          aria-label="Close certificate details"
+          onClick={onClose}
+        >
+          <Icon name="close" />
+        </button>
 
-      {cert && (
         <div className="modal-body">
           <div className="modal-preview">
             {/* key={cert.id} makes React start a fresh Preview for each certificate */}
@@ -95,9 +105,21 @@ export default function CertificateModal({ cert, onClose }) {
                 </div>
               ))}
             </dl>
+
+            {totalCount > 1 && (
+              <div className="modal-nav" aria-label="Browse certificates">
+                <button type="button" className="modal-nav-btn" onClick={onPrev}>
+                  <Icon name="arrow" className="icon icon-sm icon-flip" /> Previous
+                </button>
+                <span className="modal-counter">{currentIndex + 1} / {totalCount}</span>
+                <button type="button" className="modal-nav-btn" onClick={onNext}>
+                  Next <Icon name="arrow" className="icon icon-sm" />
+                </button>
+              </div>
+            )}
           </div>
         </div>
-      )}
-    </dialog>
+      </div>
+    </div>
   );
 }

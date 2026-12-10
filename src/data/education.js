@@ -18,6 +18,11 @@ export const mainEducation = {
 
 export const otherEducation = [
   {
+    title: "Traineeship",
+    school: "Maiyyam",
+    note: "Full-Stack (MERN) App/Web Development traineeship (Credential ID: MYMFSM4405), completed December 2026.",
+  },
+  {
     title: "Internship",
     school: "DAGSLORE Technology Solutions",
     note: "Online internship under the Naan Mudhalvan scheme in Oracle Database — hands-on experience with database design, SQL querying and data management.",

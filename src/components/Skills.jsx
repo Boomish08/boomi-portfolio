@@ -49,20 +49,24 @@ export default function Skills() {
           ))}
         </Reveal>
 
-        <Reveal as="h3" className="sub-title learning-title" id="learning">
-          Currently Exploring <span className="pulse-dot" aria-hidden="true"></span>
-        </Reveal>
-        <Reveal as="p" className="sub-note">My learning journey right now — not yet mastered, and I'm proud to say so.</Reveal>
-
-        <div className="learning-grid">
-          {learning.map((item, index) => (
-            <Reveal as="article" key={item.name} index={index} className="card learn-card">
-              <span className="learn-status"><span className="learn-dot" aria-hidden="true"></span>In progress</span>
-              <h4>{item.name}</h4>
-              <p className="skill-note">{item.note}</p>
+        {learning.length > 0 && (
+          <>
+            <Reveal as="h3" className="sub-title learning-title" id="learning">
+              Currently Exploring <span className="pulse-dot" aria-hidden="true"></span>
             </Reveal>
-          ))}
-        </div>
+            <Reveal as="p" className="sub-note">My learning journey right now — not yet mastered, and I'm proud to say so.</Reveal>
+
+            <div className="learning-grid">
+              {learning.map((item, index) => (
+                <Reveal as="article" key={item.name} index={index} className="card learn-card">
+                  <span className="learn-status"><span className="learn-dot" aria-hidden="true"></span>In progress</span>
+                  <h4>{item.name}</h4>
+                  <p className="skill-note">{item.note}</p>
+                </Reveal>
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

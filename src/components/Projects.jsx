@@ -13,7 +13,14 @@ function ProjectCard({ project, index }) {
     <Reveal as="article" index={index} className="card project-card">
       <div className="project-thumb">
         <span className="project-status">{project.status}</span>
-        <img src={project.image} alt={`Screenshot of the ${project.title} website`} loading="lazy" />
+        {project.image ? (
+          <img src={project.image} alt={`Screenshot of the ${project.title} website`} loading="lazy" />
+        ) : (
+          <div className="project-thumb-fallback" aria-hidden="true">
+            <Icon name="code" />
+            <span>In Development · Target Jan 15</span>
+          </div>
+        )}
       </div>
 
       <div className="project-body">
@@ -31,22 +38,23 @@ function ProjectCard({ project, index }) {
           {project.tech.map((t) => <li key={t}>{t}</li>)}
         </ul>
 
-        <p className="tech-label">Coming next</p>
-        <ul className="tech-list future">
-          {project.future.map((t) => <li key={t}>{t}</li>)}
-        </ul>
-
         <div className="project-links">
-          <a className="btn btn-outline" href={project.github} target="_blank" rel="noopener noreferrer">
-            <Icon name="github" /> GitHub
-          </a>
+          {project.github ? (
+            <a className="btn btn-outline" href={project.github} target="_blank" rel="noopener noreferrer">
+              <Icon name="github" /> GitHub
+            </a>
+          ) : (
+            <span className="btn btn-outline" aria-disabled="true">
+              <Icon name="code" /> Currently Building
+            </span>
+          )}
           {/* If there is a live link show a real button, otherwise a disabled one */}
           {project.live ? (
             <a className="btn btn-primary" href={project.live} target="_blank" rel="noopener noreferrer">
               Live Demo <Icon name="external" />
             </a>
           ) : (
-            <span className="btn btn-outline" aria-disabled="true">Live demo — after deployment</span>
+            <span className="btn btn-outline" aria-disabled="true">Live demo — coming by Jan 15</span>
           )}
         </div>
       </div>

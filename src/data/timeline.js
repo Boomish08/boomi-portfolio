@@ -10,5 +10,6 @@ export const timeline = [
   { date: "Jun 2026", title: "Front-End & AI Programs", text: "Completed Front End Development (Naan Mudhalvan, conducted by Oracle) and YUVA AI For All (TCS iON, IndiaAI)." },
   { date: "Aug – Sep 2026", title: "NoviTech Masterclasses", text: "Two 30-day masterclasses: Full Stack Development and UI/UX Design." },
   { date: "Sep 2026", title: "MERN Stack & React JS — Gold", text: "Completed FutureSkills Prime programs in MERN Stack (91%) and React JS (86%), plus the Oracle AI Database Foundations Associate." },
-  { date: "Now", title: "Rebuilding this portfolio in React", text: "Turned my HTML, CSS and JavaScript site into React components. Node.js, Express and MongoDB come next.", now: true },
+  { date: "Dec 2026", title: "AI & ML (Gold) & MERN Traineeship", text: "Earned the FutureSkills Prime Certificate Program in AI & ML (Gold, 98%) and completed the Full-Stack (MERN) App/Web Development traineeship at Maiyyam." },
+  { date: "Now", title: "Ongoing AI Traineeship Program", text: "Currently pursuing an ongoing Artificial Intelligence traineeship program under Maiyyam.", now: true },
 ];

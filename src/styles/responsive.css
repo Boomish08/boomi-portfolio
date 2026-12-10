@@ -84,6 +84,9 @@
   .skill-top { flex-wrap: wrap; }
   .projects-grid { grid-template-columns: 1fr; }
   .cert-grid     { grid-template-columns: 1fr; }
+  .cert-body     { padding: 1.2rem; }
+  .cert-filters  { gap: 0.45rem; }
+  .cert-filter-btn { padding: 0.42rem 0.85rem; font-size: 0.82rem; }
   .interest-grid { grid-template-columns: repeat(2, 1fr); }
   .interest:last-child { grid-column: span 2; }
 
