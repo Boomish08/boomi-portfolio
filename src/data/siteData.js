@@ -5,7 +5,7 @@
 //           Change them here and every component updates automatically.
 // ============================================================
 
-export const EMAIL = "minecrusher82@gmail.com";
+export const EMAIL = "vboomish28@gmail.com";
 
 export const navLinks = [
   { id: "home", label: "Home" },
