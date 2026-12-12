@@ -68,6 +68,8 @@
   .modal-body { grid-template-columns: 1fr; }
   .modal-preview { border-right: 0; border-bottom: 1px solid var(--border); min-height: 240px; }
   .modal-preview img { max-height: 300px; }
+  .lor-card { grid-template-columns: 1fr; gap: 1.4rem; padding: 1.4rem; }
+  .lor-preview { max-width: 260px; margin-inline: auto; }
 }
 
 

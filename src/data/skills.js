@@ -17,7 +17,8 @@ export const skills = [
   { name: "React.js", level: 3, note: "Building reusable UI components and SPAs (MERN stack Maiyyam traineeship)." },
   { name: "Node.js", level: 3, note: "Server-side JavaScript and REST APIs (MERN stack Maiyyam traineeship)." },
   { name: "MongoDB", level: 3, note: "NoSQL database modelling and queries (MERN stack Maiyyam traineeship)." },
-  { name: "AI & ML", level: 3, note: "Completed FutureSkills Prime AI & ML (Gold, 98%) with hands-on practice." },
+  { name: "AI & ML", level: 3, note: "Completed FutureSkills Prime AI & ML (Gold, 98%) & NoviTech AI MasterClass." },
+  { name: "Data Analytics", level: 2, note: "Data analysis workflows and insights (NoviTech 30-day MasterClass)." },
 ];
 
 export const learning = [

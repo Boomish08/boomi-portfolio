@@ -37,6 +37,7 @@ export const futureInterests = [
   "Full-Stack Development",
   "Artificial Intelligence",
   "Machine Learning",
+  "Data Analytics",
   "Modern Web Technologies",
   "AI-assisted Development",
   "Technology & Innovation",

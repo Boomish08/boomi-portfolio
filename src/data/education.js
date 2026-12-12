@@ -18,9 +18,9 @@ export const mainEducation = {
 
 export const otherEducation = [
   {
-    title: "Traineeship",
+    title: "Traineeship & LOR",
     school: "Maiyyam",
-    note: "Full-Stack (MERN) App/Web Development traineeship (Credential ID: MYMFSM4405), completed December 2026.",
+    note: "Full-Stack (MERN) App/Web Development traineeship (Credential ID: MYMFSM4405) with Letter of Recommendation, completed December 2026.",
   },
   {
     title: "Internship",

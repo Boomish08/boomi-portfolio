@@ -1,12 +1,11 @@
 // ============================================================
 // FILE:     src/data/certificates.js
-// PURPOSE:  All ten certificates as an array of objects.
+// PURPOSE:  All twelve certificates + Letter of Recommendation (LOR).
 //
 // ADDING A CERTIFICATE IMAGE:
 //   1. Save the picture in  public/assets/certificates/
-//   2. Name it exactly like the id below, e.g.  mern-stack.jpg
-//   The "image" path is already filled in. If the file does not exist yet,
-//   the card & pop-up show a clean fallback instead.
+//   2. Name it matching the image path below, e.g.  mern-stack.jpg
+//   The card & pop-up show a clean fallback if a file is missing.
 // ============================================================
 
 const folder = "/assets/certificates/";
@@ -16,6 +15,21 @@ export const certificateCategories = [
   "Full-Stack & Web",
   "AI & Data",
   "UI/UX Design",
+];
+
+export const lettersOfRecommendation = [
+  {
+    id: "MERN-LOR",
+    title: "Letter of Recommendation — Full-Stack (MERN) App/Web Development",
+    issuer: "Maiyyam",
+    category: "Letter of Recommendation",
+    program: "Full-Stack (MERN) Traineeship Endorsement",
+    credentialId: "MYMFSM4405",
+    date: "December 2026",
+    summary:
+      "Official Letter of Recommendation awarded by Maiyyam recognizing strong dedication, technical execution, and hands-on Full-Stack (MERN) App/Web Development performance.",
+    image: folder + "LOR-mern.jpg",
+  },
 ];
 
 export const certificates = [
@@ -112,5 +126,21 @@ export const certificates = [
     category: "UI/UX Design",
     duration: "05 August – 11 September 2026",
     image: folder + "uiux-masterclass.jpg",
+  },
+  {
+    id: "data-analytics-masterclass",
+    title: "30 Days MasterClass in Data Analytics",
+    issuer: "NoviTech R&D Private Limited",
+    category: "AI & Data",
+    duration: "03 September – 12 October 2026",
+    image: folder + "data-analytics-masterclass.jpg",
+  },
+  {
+    id: "artificial-intelligence-masterclass",
+    title: "30 Days MasterClass in Artificial Intelligence",
+    issuer: "NoviTech R&D Private Limited",
+    category: "AI & Data",
+    duration: "09 September – 17 October 2026",
+    image: folder + "artificial-intelligence-masterclass.jpg",
   },
 ];

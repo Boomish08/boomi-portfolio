@@ -8,7 +8,11 @@ import Reveal from "./Reveal.jsx";
 import SectionHead from "./SectionHead.jsx";
 import Icon from "./Icon.jsx";
 import CertificateModal from "./CertificateModal.jsx";
-import { certificates, certificateCategories } from "../data/certificates.js";
+import {
+  certificates as rawCertificates,
+  certificateCategories,
+  lettersOfRecommendation,
+} from "../data/certificates.js";
 
 function CardThumb({ cert }) {
   const [failed, setFailed] = useState(false);
@@ -41,25 +45,43 @@ export default function Certificates() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedId, setSelectedId] = useState(null);
 
+  const certificates = useMemo(() => {
+    const seen = new Set();
+    return rawCertificates.filter((c) => {
+      if (seen.has(c.id)) return false;
+      seen.add(c.id);
+      return true;
+    });
+  }, []);
+
   const filtered = useMemo(() => {
     if (activeCategory === "All") return certificates;
     return certificates.filter((c) => c.category === activeCategory);
-  }, [activeCategory]);
+  }, [activeCategory, certificates]);
 
+  const lorIndex = lettersOfRecommendation.findIndex((l) => l.id === selectedId);
   const selectedIndex = filtered.findIndex((c) => c.id === selectedId);
-  const selectedCert = selectedIndex >= 0 ? filtered[selectedIndex] : null;
+  const selectedCert =
+    lorIndex >= 0
+      ? lettersOfRecommendation[lorIndex]
+      : selectedIndex >= 0
+        ? filtered[selectedIndex]
+        : null;
 
   const goldCount = certificates.filter((c) => c.achievement === "Gold").length;
-  const issuerCount = new Set(certificates.map((c) => c.issuer)).size;
+  const issuerCount = new Set([
+    ...certificates.map((c) => c.issuer),
+    ...lettersOfRecommendation.map((l) => l.issuer),
+  ]).size;
 
   function handlePrev() {
-    if (filtered.length < 2 || selectedIndex < 0) return;
+    if (lorIndex >= 0 || filtered.length < 2 || selectedIndex < 0) return;
     const prevIdx = (selectedIndex - 1 + filtered.length) % filtered.length;
     setSelectedId(filtered[prevIdx].id);
   }
 
   function handleNext() {
-    if (filtered.length < 2 || selectedIndex < 0) return;
+    if (lorIndex >= 0 || filtered.length < 2 || selectedIndex < 0) return;
     const nextIdx = (selectedIndex + 1) % filtered.length;
     setSelectedId(filtered[nextIdx].id);
   }
@@ -67,15 +89,52 @@ export default function Certificates() {
   return (
     <section className="section section-anchor" id="certificates" aria-labelledby="certTitle">
       <div className="container">
-        <SectionHead num="06" id="certTitle" title="Certificates" />
+        <SectionHead num="06" id="certTitle" title="Certificates &amp; LOR" />
+
+        {lettersOfRecommendation.length > 0 && (
+          <div className="lor-showcase" aria-label="Featured Letter of Recommendation">
+            {lettersOfRecommendation.map((lor) => (
+              <Reveal as="article" key={lor.id} className="card lor-card">
+                <button
+                  type="button"
+                  className="lor-preview"
+                  onClick={() => setSelectedId(lor.id)}
+                  aria-label={`Open ${lor.title}`}
+                >
+                  <img src={lor.image} alt={lor.title} loading="lazy" />
+                  <span className="lor-zoom-pill">Click to inspect</span>
+                </button>
+
+                <div className="lor-content">
+                  <div className="lor-kicker-row">
+                    <span className="badge badge-gold">Letter of Recommendation</span>
+                    <span className="lor-issuer">{lor.issuer}</span>
+                  </div>
+                  <h3>{lor.title}</h3>
+                  <p className="lor-summary">{lor.summary}</p>
+
+                  <div className="lor-meta">
+                    <span><strong>Issued</strong> {lor.date}</span>
+                    {lor.credentialId && <span><strong>Traineeship ID</strong> {lor.credentialId}</span>}
+                  </div>
+
+                  <button type="button" className="btn btn-primary lor-btn" onClick={() => setSelectedId(lor.id)}>
+                    View Full Letter <Icon name="arrow" className="icon icon-sm" />
+                  </button>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        )}
 
         <Reveal className="cert-showcase-bar">
           <div className="cert-summary">
             <p className="sub-note">
-              {certificates.length} verified certificates earned across AI, Full-Stack MERN, Cloud &amp; UI/UX programs.
+              {certificates.length} verified certificates earned across AI, Data Analytics, Full-Stack MERN, Cloud &amp; UI/UX programs.
             </p>
             <div className="cert-stats" aria-label="Certificate highlights">
-              <span className="cert-stat"><strong>{certificates.length}</strong> Credentials</span>
+              <span className="cert-stat"><strong>{certificates.length}</strong> Certificates</span>
+              <span className="cert-stat"><strong>{lettersOfRecommendation.length}</strong> LOR</span>
               <span className="cert-stat"><strong>{goldCount}</strong> Gold Honours</span>
               <span className="cert-stat"><strong>{issuerCount}</strong> Institutions</span>
             </div>
@@ -143,8 +202,8 @@ export default function Certificates() {
 
       <CertificateModal
         cert={selectedCert}
-        currentIndex={selectedIndex}
-        totalCount={filtered.length}
+        currentIndex={lorIndex >= 0 ? 0 : selectedIndex}
+        totalCount={lorIndex >= 0 ? 1 : filtered.length}
         onPrev={handlePrev}
         onNext={handleNext}
         onClose={() => setSelectedId(null)}
