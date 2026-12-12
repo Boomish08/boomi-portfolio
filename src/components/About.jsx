@@ -24,7 +24,7 @@ export default function About() {
           <Reveal className="about-text" direction="left">
             <p className="lead">I'm Boomish V, a Computer Technology student who believes in observing, learning and building more than talking.</p>
             <p>Currently pursuing my third year of B.Sc. Computer Technology at KPR College of Arts, Science and Research, I'm exploring modern web development, Artificial Intelligence and emerging technologies.</p>
-            <p>I'm an independent learner with interests in technology, gaming and gadgets. I enjoy understanding how things work, adapting to new ideas and continuously improving my skills.</p>
+            <p>I'm an independent learner with the Interest in AI & ML, Web/App Development, UI/UX Design and Data Analytics. I enjoy understanding how things work, adapting to new ideas and continuously improving my skills.</p>
             <p>I'm still on my learning journey, but I'm building towards a future in the corporate technology industry.</p>
           </Reveal>
 

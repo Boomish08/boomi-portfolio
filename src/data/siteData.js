@@ -21,7 +21,7 @@ export const navLinks = [
 
 export const socialLinks = [
   { name: "GitHub", icon: "github", url: "https://github.com/Boomish08" },
-  { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/boomish2013" },
+  { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/in/boomish-mern" },
   { name: "Instagram", icon: "instagram", url: "https://www.instagram.com/_b.o.o.m.i.s.h_13" },
 ];
 
