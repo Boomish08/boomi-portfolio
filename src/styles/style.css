@@ -616,7 +616,7 @@ main, .footer { position: relative; z-index: 1; }   /* sit above the particle ca
 .cert-badges { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.15rem; }
 .cert-badges .badge { margin: 0; }
 .cert-btn {
-  margin-top: auto; align-self: flex-start;
+  margin-top: auto; align-self: flex-start; position: relative; z-index: 2;
   display: inline-flex; align-items: center; gap: 0.5rem;
   color: var(--champagne); font-size: 0.9rem; letter-spacing: 0.05em;
   border-bottom: 1px solid var(--border-hi); padding: 0.55rem 0 0.2rem;
@@ -755,8 +755,9 @@ body.custom-cursor-on .cursor-dot, body.custom-cursor-on .cursor-ring { display:
 
 
 /* ---------- 20. MUSIC PLAYER ---------- */
-.music-player { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 150; display: flex; flex-direction: column; align-items: flex-end; gap: 0.7rem; }
+.music-player { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 150; display: flex; flex-direction: column; align-items: flex-end; gap: 0.7rem; pointer-events: none; }
 .music-toggle {
+  pointer-events: auto;
   width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; position: relative;
   background: rgba(18,18,18,0.92); border: 1px solid var(--border-hi); color: var(--gold);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
@@ -778,7 +779,7 @@ body.custom-cursor-on .cursor-dot, body.custom-cursor-on .cursor-ring { display:
   opacity: 0; visibility: hidden; transform: translateY(12px) scale(0.96); transform-origin: bottom right;
   transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), visibility 0.35s;
 }
-.music-player.open .music-panel { opacity: 1; visibility: visible; transform: none; }
+.music-player.open .music-panel { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
 .music-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--white); line-height: 1.2; }
 .music-hint  { font-size: 0.76rem; color: var(--grey); margin: 0.15rem 0 0.9rem; }
 .music-controls { display: flex; align-items: center; gap: 0.5rem; }

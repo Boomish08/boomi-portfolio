@@ -103,8 +103,33 @@
   .tl-dot { left: -1.8rem; }
   .tl-item { padding-left: 1rem; }
 
-  .modal-info { padding: 1.6rem 1.3rem 1.6rem; }
-  .modal-info h3 { font-size: 1.6rem; }
+  .cert-modal-backdrop {
+    padding: calc(var(--nav-h) + 0.75rem) 0.9rem 1.25rem;
+    align-items: start;
+  }
+  .cert-modal {
+    width: 100%;
+    max-height: calc(100dvh - var(--nav-h) - 2rem);
+  }
+  .modal-close {
+    top: 10px;
+    right: 10px;
+    background: rgba(8, 8, 8, 0.92);
+  }
+  .modal-preview {
+    padding: 1rem;
+    min-height: 0;
+  }
+  .modal-preview img {
+    max-height: 52dvh;
+    width: 100%;
+    object-fit: contain;
+  }
+  .modal-info { padding: 1.1rem 1.2rem 1.25rem; }
+  .modal-info .eyebrow,
+  .modal-details { display: none; }
+  .modal-info h3 { font-size: 1.35rem; margin: 0; text-align: center; }
+  .modal-nav { padding-top: 1rem; }
 
   /* Music player: smaller, tucked into the corner */
   .music-player { right: 0.8rem; bottom: 0.8rem; }
