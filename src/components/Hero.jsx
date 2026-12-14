@@ -24,7 +24,7 @@ export default function Hero() {
           </p>
 
           <h1 className="hero-title hero-in" id="heroTitle" style={{ "--d": "0.25s" }}>
-            Hello, I'm <span className="gold-text">BOOMI.</span>
+            Hello, I'm <span className="gold-text">BOOMISH.</span>
           </h1>
 
           <p className="hero-typing hero-in" style={{ "--d": "0.4s" }}>

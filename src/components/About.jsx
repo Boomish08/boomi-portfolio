@@ -11,7 +11,7 @@ const facts = [
   { icon: "pin", label: "Based in", text: "Avinashi, Tamil Nadu, India" },
   { icon: "cap", label: "Studying", text: "B.Sc. Computer Technology, 3rd year" },
   { icon: "cpu", label: "Focus", text: "Full-Stack Development & AI-integrated database systems" },
-  { icon: "sparkles", label: "Mindset", text: "Introverted, observant, adaptive" },
+  { icon: "sparkles", label: "Mindset", text: "Quick learner, observant, adaptive" },
 ];
 
 export default function About() {
